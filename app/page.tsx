@@ -1,79 +1,28 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
-  BadgeCheck,
-  Heart,
-  Menu,
-  Minus,
-  Plus,
-  Search,
-  ShoppingBag,
-  Sparkles,
+  Check,
+  Globe2,
+  PackageCheck,
+  Quote,
+  RotateCcw,
+  ShieldCheck,
   Star,
 } from "lucide-react";
+import { ProductCard } from "@/components/product-card";
+import { SiteHeader } from "@/components/site-header";
+import { products } from "@/lib/products";
 
-const products = [
-  {
-    name: "Arc Tote",
-    price: "$148",
-    tag: "New",
-    image:
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=900&q=85",
-    tone: "#f4efe7",
-  },
-  {
-    name: "Linen Set",
-    price: "$92",
-    tag: "Soft",
-    image:
-      "https://images.unsplash.com/photo-1582211594533-268f4f1edcb9?auto=format&fit=crop&w=900&q=85",
-    tone: "#eaf0ee",
-  },
-  {
-    name: "Rim Glasses",
-    price: "$76",
-    tag: "Best",
-    image:
-      "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85",
-    tone: "#edf2f7",
-  },
-  {
-    name: "Ceramic Duo",
-    price: "$64",
-    tag: "Calm",
-    image:
-      "https://images.unsplash.com/photo-1579783901586-d88db74b4fe4?auto=format&fit=crop&w=900&q=85",
-    tone: "#f5eeee",
-  },
-];
-
-const categories = [
-  {
-    title: "Wear",
-    image:
-      "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    title: "Carry",
-    image:
-      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    title: "Live",
-    image:
-      "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=900&q=85",
-  },
-];
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
+const reveal = {
+  hidden: { opacity: 0, y: 28 },
   show: { opacity: 1, y: 0 },
 };
 
-function MotionSection({
+function Reveal({
   children,
   className,
   id,
@@ -83,16 +32,15 @@ function MotionSection({
   id?: string;
 }) {
   const reduceMotion = useReducedMotion();
-
   return (
     <motion.section
-      className={className}
       id={id}
-      initial={reduceMotion ? false : "hidden"}
+      className={className}
+      variants={reveal}
+      initial={false}
       whileInView="show"
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, margin: "-70px" }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      variants={fadeUp}
     >
       {children}
     </motion.section>
@@ -101,213 +49,188 @@ function MotionSection({
 
 export default function Home() {
   const reduceMotion = useReducedMotion();
-  const [cartCount, setCartCount] = useState(1);
-  const [bagItem, setBagItem] = useState(products[0]);
-
-  const addToBag = (product: (typeof products)[number]) => {
-    setBagItem(product);
-    setCartCount((count) => count + 1);
-  };
 
   return (
-    <main>
-      <nav className="nav" aria-label="Main navigation">
-        <a className="brand" href="#">
-          Aure
-        </a>
-        <div className="navLinks">
-          <a href="#shop">Shop</a>
-          <a href="#story">Story</a>
-          <a href="#journal">Journal</a>
-        </div>
-        <div className="navActions">
-          <button aria-label="Search">
-            <Search size={18} />
-          </button>
-          <button aria-label="Cart">
-            <ShoppingBag size={18} />
-            <span className="cartBadge">{cartCount}</span>
-          </button>
-          <button className="menuButton" aria-label="Menu">
-            <Menu size={18} />
-          </button>
-        </div>
-      </nav>
+    <main className="premiumSite">
+      <SiteHeader />
 
-      <header className="hero">
+      <section className="campaignHero">
+        <Image
+          src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2000&q=92"
+          alt="Aure seasonal fashion collection"
+          fill
+          priority
+          sizes="100vw"
+        />
+        <div className="heroShade" />
         <motion.div
-          className="heroCopy"
-          initial={reduceMotion ? false : { opacity: 0, y: 26 }}
+          className="campaignCopy"
+          initial={false}
           animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="eyebrow">
-            <Sparkles size={15} /> Spring edit
-          </span>
-          <h1>Modern goods. Quiet luxury.</h1>
-          <p>Essentials with softer shapes, richer textures, and less noise.</p>
-          <div className="heroActions">
-            <a className="primaryLink" href="#shop">
-              Shop edit <ArrowRight size={17} />
+          <span>Spring / Summer 2026</span>
+          <h1>Objects of quiet confidence.</h1>
+          <p>Considered fashion and home pieces for the way you live now.</p>
+          <div>
+            <a className="heroButton light" href="#new">
+              Shop new arrivals <ArrowRight size={17} />
             </a>
-            <a className="textLink" href="#story">
-              Explore
-            </a>
+            <a className="heroTextLink" href="#story">Discover Aure</a>
           </div>
         </motion.div>
-
-        <motion.div
-          className="heroVisual"
-          initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
-          animate={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <img
-            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=85"
-            alt="Minimal fashion editorial"
-          />
-          <div className="floatingPanel">
-            <span>Featured</span>
-            <strong>Atelier Coat</strong>
-            <small>$240</small>
-          </div>
-        </motion.div>
-      </header>
-
-      <MotionSection className="metrics" id="story">
-        <div>
-          <strong>4.9</strong>
-          <span>Rated</span>
-        </div>
-        <div>
-          <strong>24h</strong>
-          <span>Dispatch</span>
-        </div>
-        <div>
-          <strong>12k</strong>
-          <span>Clients</span>
-        </div>
-        <div>
-          <strong>Eco</strong>
-          <span>Materials</span>
-        </div>
-      </MotionSection>
-
-      <MotionSection className="sectionHead" id="shop">
-        <span className="eyebrow">Curated</span>
-        <h2>Shop the edit</h2>
-      </MotionSection>
-
-      <section className="productGrid" aria-label="Products">
-        {products.map((product, index) => (
-          <motion.article
-            className="productCard"
-            key={product.name}
-            style={{ background: product.tone }}
-            initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-            whileInView="show"
-            viewport={{ once: true, margin: "-80px" }}
-            variants={{ show: { opacity: 1, y: 0 } }}
-            transition={{
-              duration: 0.65,
-              delay: index * 0.08,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-          >
-            <div className="productTop">
-              <span>{product.tag}</span>
-              <button aria-label={`Save ${product.name}`}>
-                <Heart size={17} />
-              </button>
-            </div>
-            <img src={product.image} alt={product.name} />
-            <div className="productInfo">
-              <div>
-                <h3>{product.name}</h3>
-                <p>{product.price}</p>
-              </div>
-              <button
-                aria-label={`Add ${product.name} to cart`}
-                onClick={() => addToBag(product)}
-              >
-                <Plus size={18} />
-              </button>
-            </div>
-          </motion.article>
-        ))}
+        <a className="scrollCue" href="#shop">Scroll to discover</a>
       </section>
 
-      <MotionSection className="showcase">
-        <div className="showcaseImage">
-          <img
-            src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1200&q=85"
-            alt="Editorial shopping look"
-          />
-        </div>
-        <div className="showcaseCopy">
-          <span className="eyebrow">
-            <BadgeCheck size={15} /> Made better
-          </span>
-          <h2>Built for daily rituals.</h2>
-          <p>Clean lines, lasting fabrics, considered packaging.</p>
-          <a className="primaryLink dark" href="#journal">
-            View drop <ArrowRight size={17} />
-          </a>
-        </div>
-      </MotionSection>
-
-      <section className="categoryGrid" aria-label="Categories">
-        {categories.map((category) => (
-          <MotionSection className="categoryCard" key={category.title}>
-            <img src={category.image} alt={category.title} />
-            <div>
-              <h3>{category.title}</h3>
-              <ArrowRight size={19} />
-            </div>
-          </MotionSection>
-        ))}
+      <section className="trustStrip" aria-label="Store benefits">
+        <div><PackageCheck size={20} /><span><strong>Free delivery</strong>Over $100</span></div>
+        <div><RotateCcw size={20} /><span><strong>Easy returns</strong>Within 30 days</span></div>
+        <div><ShieldCheck size={20} /><span><strong>Secure checkout</strong>Protected payments</span></div>
+        <div><Globe2 size={20} /><span><strong>Worldwide</strong>Tracked shipping</span></div>
       </section>
 
-      <MotionSection className="checkoutPreview" id="journal">
-        <div className="bagPanel">
-          <div className="bagHeader">
-            <ShoppingBag size={19} />
-            <span>Bag</span>
-          </div>
-          <div className="bagItem">
-            <img src={bagItem.image} alt={bagItem.name} />
-            <div>
-              <strong>{bagItem.name}</strong>
-              <span>{bagItem.price}</span>
-            </div>
-            <div className="stepper">
-              <Minus size={14} />
-              <span>{cartCount}</span>
-              <Plus size={14} />
-            </div>
-          </div>
-          <div className="bagTotal">
-            <span>Total</span>
-            <strong>{bagItem.price}</strong>
-          </div>
-        </div>
-        <div className="quotePanel">
-          <div className="stars" aria-label="Five star rating">
-            {Array.from({ length: 5 }).map((_, index) => (
-              <Star key={index} size={16} fill="currentColor" />
-            ))}
-          </div>
-          <h2>Premium, fast, polished.</h2>
-          <p>A complete ecommerce concept ready for portfolio presentation.</p>
-        </div>
-      </MotionSection>
+      <Reveal className="editorialIntro" id="shop">
+        <span className="sectionLabel">The Aure edit</span>
+        <h2>Less, but exceptional.</h2>
+        <p>Every piece is selected for form, function, and the feeling it brings to everyday rituals.</p>
+      </Reveal>
 
-      <footer>
-        <a className="brand" href="#">
-          Aure
-        </a>
-        <span>2026</span>
-        <a href="#shop">Shop now</a>
+      <Reveal className="productSection" id="new">
+        <div className="sectionHeading">
+          <div><span className="sectionLabel">Just arrived</span><h2>New arrivals</h2></div>
+          <Link href="/#shop">View collection <ArrowRight size={16} /></Link>
+        </div>
+        <div className="premiumProductGrid">
+          {products.map((product) => <ProductCard product={product} key={product.id} />)}
+        </div>
+      </Reveal>
+
+      <Reveal className="splitCampaign" id="story">
+        <div className="splitCampaignImage">
+          <Image
+            src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=90"
+            alt="Aure design studio editorial"
+            fill
+            sizes="(max-width: 900px) 100vw, 58vw"
+          />
+        </div>
+        <div className="splitCampaignCopy">
+          <span className="sectionLabel">Our philosophy</span>
+          <h2>Designed to stay relevant.</h2>
+          <p>We choose fewer objects, made with better materials and a point of view that outlives a season.</p>
+          <ul>
+            <li><Check size={16} /> Responsible materials</li>
+            <li><Check size={16} /> Small-batch production</li>
+            <li><Check size={16} /> Honest, lasting design</li>
+          </ul>
+          <Link className="textArrow" href="/#journal">Read our story <ArrowRight size={16} /></Link>
+        </div>
+      </Reveal>
+
+      <Reveal className="productSection tinted" id="trending">
+        <div className="sectionHeading">
+          <div><span className="sectionLabel">Most wanted</span><h2>Trending now</h2></div>
+          <span className="liveSignal"><i /> Updated today</span>
+        </div>
+        <div className="premiumProductGrid">
+          {[products[2], products[0], products[3], products[1]].map((product) => (
+            <ProductCard
+              product={product}
+              badge="Trending"
+              key={`trend-${product.id}`}
+            />
+          ))}
+        </div>
+      </Reveal>
+
+      <Reveal className="categoryStories" id="featured">
+        <div className="collectionHeading">
+          <span className="sectionLabel">Curated worlds</span>
+          <h2>Featured collections</h2>
+        </div>
+        <Link href="/product/linen-set" className="categoryStory">
+          <Image
+            src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=90"
+            alt="Aure wardrobe collection"
+            fill
+            sizes="(max-width: 800px) 100vw, 50vw"
+          />
+          <div><span>Wardrobe</span><h3>Soft structure</h3><p>Shop the edit <ArrowRight size={16} /></p></div>
+        </Link>
+        <Link href="/product/ceramic-duo" className="categoryStory">
+          <Image
+            src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1200&q=90"
+            alt="Aure home collection"
+            fill
+            sizes="(max-width: 800px) 100vw, 50vw"
+          />
+          <div><span>Home</span><h3>Daily rituals</h3><p>Explore objects <ArrowRight size={16} /></p></div>
+        </Link>
+      </Reveal>
+
+      <Reveal className="productSection bestSellerSection" id="bestsellers">
+        <div className="sectionHeading">
+          <div>
+            <span className="sectionLabel">Customer favorites</span>
+            <h2>Best sellers</h2>
+          </div>
+          <Link href="/#shop">Shop all <ArrowRight size={16} /></Link>
+        </div>
+        <div className="premiumProductGrid">
+          {[products[2], products[0], products[1], products[3]].map((product) => (
+            <ProductCard
+              product={product}
+              badge="Best seller"
+              key={`best-${product.id}`}
+            />
+          ))}
+        </div>
+      </Reveal>
+
+      <Reveal className="testimonialSection">
+        <div className="testimonialLead">
+          <Quote size={32} />
+          <span className="sectionLabel">Loved worldwide</span>
+          <h2>Design people return to.</h2>
+        </div>
+        <div className="testimonials">
+          {[
+            ["The quality feels considered from the packaging to the final stitch.", "Maya R.", "New York"],
+            ["Aure has the restraint of a gallery and the ease of my favorite shop.", "Nina K.", "London"],
+            ["Fast delivery, beautiful materials, and pieces I actually use every day.", "Aisha P.", "Mumbai"],
+          ].map(([quote, name, city]) => (
+            <article key={name}>
+              <div>{Array.from({ length: 5 }).map((_, index) => <Star key={index} size={14} fill="currentColor" />)}</div>
+              <p>&ldquo;{quote}&rdquo;</p>
+              <footer><strong>{name}</strong><span>{city}</span></footer>
+            </article>
+          ))}
+        </div>
+      </Reveal>
+
+      <Reveal className="newsletter" id="newsletter">
+        <div>
+          <span className="sectionLabel">Aure notes</span>
+          <h2>New pieces. Rarely.</h2>
+          <p>Private previews, studio stories, and considered recommendations.</p>
+        </div>
+        <form onSubmit={(event) => event.preventDefault()}>
+          <label className="srOnly" htmlFor="newsletterEmail">Email address</label>
+          <input id="newsletterEmail" type="email" placeholder="Email address" required />
+          <button type="submit">Join the list <ArrowRight size={16} /></button>
+        </form>
+      </Reveal>
+
+      <footer className="siteFooter" id="journal">
+        <div className="footerBrand">
+          <Link className="siteLogo" href="/">AURE</Link>
+          <p>Quietly exceptional objects for modern life.</p>
+          <div><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">TikTok</a></div>
+        </div>
+        <div><strong>Shop</strong><a href="#new">New arrivals</a><a href="#bestsellers">Best sellers</a><a href="#trending">Trending</a><a href="/cart">Shopping bag</a></div>
+        <div><strong>About</strong><a href="#story">Our story</a><a href="#journal">Journal</a><a href="#">Materials</a><a href="#">Careers</a></div>
+        <div><strong>Help</strong><a href="#">Delivery</a><a href="#">Returns</a><a href="#">Contact</a><a href="#">Size guide</a></div>
+        <div className="footerBottom"><span>© 2026 Aure Studio</span><span>Privacy · Terms · Accessibility</span></div>
       </footer>
     </main>
   );
