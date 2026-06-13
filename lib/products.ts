@@ -24,7 +24,7 @@ export const products: Product[] = [
     category: "Carry",
     description: "Sculpted everyday carry in soft-grain leather.",
     details: "A structured silhouette with a magnetic closure, interior pocket, and adjustable shoulder strap.",
-    price: 148,
+    price: 12499,
     rating: 4.9,
     reviews: 128,
     badge: "New",
@@ -40,8 +40,8 @@ export const products: Product[] = [
     category: "Wear",
     description: "Relaxed natural layers, tailored for movement.",
     details: "Breathable European linen with a softly structured shirt and easy wide-leg trouser.",
-    price: 92,
-    compareAt: 118,
+    price: 7799,
+    compareAt: 9999,
     rating: 4.8,
     reviews: 84,
     badge: "Limited",
@@ -57,7 +57,7 @@ export const products: Product[] = [
     category: "Wear",
     description: "Lightweight architectural frames with UV400 lenses.",
     details: "Hand-finished acetate, steel hinges, and a balanced fit designed for all-day wear.",
-    price: 76,
+    price: 6499,
     rating: 4.9,
     reviews: 204,
     badge: "Best seller",
@@ -73,7 +73,7 @@ export const products: Product[] = [
     category: "Home",
     description: "Hand-finished stoneware for quiet morning rituals.",
     details: "A tactile pair of wheel-thrown cups with a satin glaze. Dishwasher and microwave safe.",
-    price: 64,
+    price: 5499,
     rating: 4.7,
     reviews: 61,
     badge: "Studio",
@@ -89,9 +89,9 @@ export function getProduct(slug: string) {
 }
 
 export function formatPrice(price: number) {
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat("en-IN", {
     style: "currency",
-    currency: "USD",
+    currency: "INR",
     maximumFractionDigits: 0,
   }).format(price);
 }

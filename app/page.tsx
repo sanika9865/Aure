@@ -83,7 +83,7 @@ export default function Home() {
       </section>
 
       <section className="trustStrip" aria-label="Store benefits">
-        <div><PackageCheck size={20} /><span><strong>Free delivery</strong>Over $100</span></div>
+        <div><PackageCheck size={20} /><span><strong>Free delivery</strong>Over ₹8,000</span></div>
         <div><RotateCcw size={20} /><span><strong>Easy returns</strong>Within 30 days</span></div>
         <div><ShieldCheck size={20} /><span><strong>Secure checkout</strong>Protected payments</span></div>
         <div><Globe2 size={20} /><span><strong>Worldwide</strong>Tracked shipping</span></div>

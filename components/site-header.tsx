@@ -11,7 +11,7 @@ import {
   UserRound,
   X,
 } from "lucide-react";
-import { products } from "@/lib/products";
+import { formatPrice, products } from "@/lib/products";
 
 export function SiteHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
@@ -33,7 +33,7 @@ export function SiteHeader() {
   return (
     <>
       <div className="announcement">
-        Complimentary delivery on orders over $100
+        Complimentary delivery on orders over ₹8,000
         <Link href="/#shop">Shop the edit</Link>
       </div>
       <header className="siteHeader">
@@ -139,7 +139,7 @@ export function SiteHeader() {
                     <strong>{product.name}</strong>
                     <small>{product.category}</small>
                   </div>
-                  <span>${product.price}</span>
+                  <span>{formatPrice(product.price)}</span>
                 </Link>
               ))}
               {suggestions.length === 0 && <p>No pieces found.</p>}

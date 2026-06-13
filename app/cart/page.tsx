@@ -5,7 +5,7 @@ import { removeCartItem, updateCartItem } from "@/app/cart/actions";
 import { createClient } from "@/lib/supabase/server";
 import { SiteHeader } from "@/components/site-header";
 import { ProductCard } from "@/components/product-card";
-import { products } from "@/lib/products";
+import { formatPrice, products } from "@/lib/products";
 
 export const dynamic = "force-dynamic";
 
@@ -85,7 +85,7 @@ export default async function CartPage() {
                     />
                     <div className="cartProduct">
                       <h2>{product.name}</h2>
-                      <span>${Number(product.price).toFixed(2)}</span>
+                      <span>{formatPrice(Number(product.price))}</span>
                     </div>
                     <div className="cartControls">
                       <form action={updateCartItem}>
@@ -113,7 +113,7 @@ export default async function CartPage() {
                       </form>
                     </div>
                     <strong>
-                      ${(Number(product.price) * item.quantity).toFixed(2)}
+                      {formatPrice(Number(product.price) * item.quantity)}
                     </strong>
                     <form action={removeCartItem}>
                       <input name="id" type="hidden" value={item.id} />
@@ -133,7 +133,7 @@ export default async function CartPage() {
               <span className="eyebrow">Summary</span>
               <div>
                 <span>Subtotal</span>
-                <strong>${total.toFixed(2)}</strong>
+                <strong>{formatPrice(total)}</strong>
               </div>
               <div>
                 <span>Shipping</span>
@@ -141,7 +141,7 @@ export default async function CartPage() {
               </div>
               <div className="cartGrandTotal">
                 <span>Total</span>
-                <strong>${total.toFixed(2)}</strong>
+                <strong>{formatPrice(total)}</strong>
               </div>
               <Link className="formButton" href="/checkout">Checkout securely</Link>
               <small>Checkout integration is the next step.</small>

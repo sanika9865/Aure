@@ -5,7 +5,7 @@ import { ArrowRight, PackageCheck, Star } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 import { ProductDetail } from "@/components/product-detail";
 import { SiteHeader } from "@/components/site-header";
-import { getProduct, products } from "@/lib/products";
+import { formatPrice, getProduct, products } from "@/lib/products";
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -48,12 +48,12 @@ export default async function ProductPage({
           {[product, related[0]].map((item) => (
             <article key={item.id}>
               <PackageCheck size={22} />
-              <div><strong>{item.name}</strong><span>${item.price}</span></div>
+              <div><strong>{item.name}</strong><span>{formatPrice(item.price)}</span></div>
             </article>
           ))}
           <div className="bundleTotal">
             <span>Pair price</span>
-            <strong>${product.price + related[0].price}</strong>
+            <strong>{formatPrice(product.price + related[0].price)}</strong>
             <button>Add both</button>
           </div>
         </div>
